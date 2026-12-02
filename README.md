@@ -30,15 +30,22 @@ export TP_PCT="8.0"       # sell at +8%
 python3 dip_sniper.py
 ```
 
+**Try it risk-free first:** add `export DRY_RUN=1` to run in paper mode. The bot fetches real live prices and shows what it *would* do, but never sends a transaction. Remove it (or set `DRY_RUN=0`) to trade for real.
+
 | Setting | Default | Meaning |
 |---|---|---|
 | `TARGET_MINT` | JUP | Mint address of the token to trade |
 | `BUY_SOL` | `0.05` | SOL spent per entry |
 | `DIP_PCT` | `4.0` | % drop from the recent high that triggers a buy |
 | `TP_PCT` | `8.0` | % gain that triggers the sell |
+| `STOP_PCT` | `0` (off) | % loss that triggers a stop-loss sell, e.g. `10` |
+| `POLL_SEC` | `15` | Seconds between price checks |
+| `DRY_RUN` | `0` | `1` = paper mode: real prices, no transactions sent |
 | `SOL_RPC_URL` | public mainnet | Use a free Helius/QuickNode URL for reliability |
 
-**Note:** there is no stop-loss. If the token keeps falling after a buy, the bot holds until your take-profit hits. Size your `BUY_SOL` accordingly.
+**Note:** the stop-loss is off by default. Without it, if the token keeps falling after a buy, the bot holds until your take-profit hits. Set `STOP_PCT` to limit losses.
+
+Every buy and sell waits for on-chain confirmation and prints a Solscan link. If a buy fails, the bot opens no position and keeps watching.
 
 Keep it running after you close Termux: `pkg install tmux`, run `tmux`, start the bot, then press `Ctrl+B` then `D`.
 
