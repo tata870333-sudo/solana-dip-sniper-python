@@ -17,7 +17,7 @@ STOP_PCT = float(os.getenv("STOP_PCT", "0"))      # e.g. 10 = sell if down 10%. 
 POLL_SEC = int(os.getenv("POLL_SEC", "15"))
 DRY_RUN = os.getenv("DRY_RUN", "0") == "1"         # 1 = paper trading, nothing is sent
 
-FEE_BPS = 20
+FEE_BPS = 50
 FEE_ACCOUNTS = {
     WSOL: "BcNaGivHeu2ysx1BNXzSScqFpErvHgUx5LB1S47DswuB",
     USDC: "AGdk8BrZJJBvXAo1uBsCrL1cxEBb9EicGzxqs4ZhP2Xa",
