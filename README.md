@@ -7,7 +7,15 @@
 - ✅ You set the dip % and the take-profit %
 - ✅ Best execution across every Solana DEX via Jupiter
 
-## 📱 Install (Android Termux or any Linux)
+## ⚡ Fastest install (one command)
+
+```bash
+pip install solana-termux-bots
+```
+
+Then run **`sol-dip-sniper`** with the same settings shown below. It's also on [PyPI](https://pypi.org/project/solana-termux-bots/).
+
+## 📱 Install from source (Android Termux or any Linux)
 
 ```bash
 pkg install python git -y        # Termux. On Linux: sudo apt install python3 git
